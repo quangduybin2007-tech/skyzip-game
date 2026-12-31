@@ -1,0 +1,32 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>SkyZip • Đường đua trên mây</title>
+<style>
+*{box-sizing:border-box;user-select:none}body{margin:0;background:#47baff;color:#142755;font:bold 16px Arial,sans-serif;overflow:hidden;touch-action:none}canvas,main{position:absolute;inset:0;width:100%;height:100%}header,nav,footer,button,.pill{display:flex;align-items:center;gap:10px}header{position:absolute;top:4%;left:4%;right:4%;justify-content:space-between}button,.pill{border:3px solid #192e5b;border-radius:17px;background:white;color:inherit;padding:0 15px;height:48px;font:900 16px Arial;box-shadow:0 4px #182f60;justify-content:center}button{cursor:pointer}button:hover{filter:brightness(1.07);transform:translateY(-2px)}button:active{transform:translateY(3px);box-shadow:none}svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}.square{width:48px;padding:0}#logo{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%) rotate(-6deg) skew(-10deg);font:1000 min(16vw,18vh) Arial;letter-spacing:-.045em;color:white;white-space:nowrap;-webkit-text-stroke:.085em #182955;paint-order:stroke fill;filter:drop-shadow(0 .061em #182955) drop-shadow(0 .035em white)}#logo b{color:#ffdf36}#logo:before,#logo:after{content:'';position:absolute;width:14%;height:10%;background:white;top:43%;left:-18%;box-shadow:.06em .15em white,-.06em -.15em white;clip-path:polygon(0 10%,100% 0,100% 100%)}#logo:after{left:107%;transform:rotate(180deg)}
+footer{position:absolute;bottom:4%;width:100%;flex-direction:column;gap:2.7vh}.play{background:linear-gradient(#fff37a,#ffce21);height:clamp(50px,8vh,76px);padding:0 42px;font-size:clamp(21px,3vh,31px);border-radius:24px;box-shadow:inset 0 -6px #ffa924,0 5px #142755;letter-spacing:.5px;font-weight:1000}.tips{display:flex;gap:20px;color:white;background:#112653dd;border-radius:30px;padding:10px 20px;align-items:center}kbd{background:white;color:#172857;padding:1px 5px;border-radius:5px;font:bold 17px Arial}dialog{color:inherit;border:4px solid #192e5b;border-radius:26px;max-width:min(440px,93vw);padding:24px;text-align:center;box-shadow:0 7px #192e5b;touch-action:pan-y}dialog::backdrop{background:#10265088;backdrop-filter:blur(4px)}dialog button{margin:16px auto 5px}p{font-weight:500;line-height:1.45}h2{margin:5px 0;font-weight:1000}details{text-align:left;cursor:pointer;margin:20px 0}#score{font-size:19px}#touch,[hidden]{display:none!important}@media(pointer:coarse),(max-width:600px){#keys,button span{display:none}#touch{display:block!important}button,.pill{padding:0 10px;font-size:14px}nav{gap:6px}#logo{font-size:min(21vw,16vh)}}@media(max-height:520px){.tips{display:none}footer{bottom:2%}#logo{top:18%}}
+@media(max-width:600px){#chase span{display:none}#score,#chase{font-size:14px;padding:0 7px;gap:4px}#pause{width:40px}} #shop{background:#ffdf44}
+.closet{width:min(650px,96vw);max-width:96vw;background:#f5faff;padding:0 18px 18px;max-height:92dvh;overscroll-behavior:contain}
+.closet canvas{position:static;display:block;width:100%;height:auto}
+.bar,.showcase{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bar{position:sticky;top:0;z-index:2;background:#f5faff;padding:12px 0}
+.bar b{background:#ffe678;padding:8px 13px;border-radius:20px}
+.closet button{margin:0}
+#exit{width:38px;height:38px;font-size:26px;padding:0}
+.showcase{background:linear-gradient(120deg,#9ae2ff,#eafaff);border:2px solid #83c5ef;border-radius:20px;justify-content:center;padding:10px;margin:5px 0 14px}
+#model{width:42%;max-width:195px}
+.showcase>div{width:54%;max-width:240px}
+#buy{width:100%;background:#ffda42;margin:8px 0;height:42px;padding:0 6px}
+#buy:disabled{background:#deecf5;color:#476188;cursor:default;transform:none}
+progress{width:90%;accent-color:#087cbd;display:block;margin:5px auto}
+#rack{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+#rack button{height:auto;flex-direction:column;gap:3px;padding:4px 0 8px;border:2px solid #a2bcd6;box-shadow:0 3px #a2bcd6;border-radius:14px}
+#rack button[aria-pressed=true]{background:#fff2ae;border-color:#cb821a;box-shadow:0 3px #cb821a}
+#rack canvas{width:90px;max-width:96%}
+.closet small{font-size:14px;color:#46597a;display:block}
+@media(max-width:600px){#shop{padding:0 9px}#shop svg{display:none}#best{gap:4px;padding:0 6px}.closet{padding:0 8px 12px}.closet h2{font-size:18px}#rack{gap:7px}#rack button,.closet small{font-size:13px}.bar b{font-size:14px;padding:7px}#rack canvas{width:74px}.showcase{padding:6px 3px}}
+@media(max-width:380px){#best svg{display:none}#help,#share{width:38px;padding:0}}
+</style>
+<canvas></canvas><main>
+<header><div class="pill" id="best"><svg viewBox="0 0 24 24" fill="gold" style="fill:#ffdb38"><path d="M6 3H18V9Q18 15 12 16Q6 15 6 9ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 16V21M7 21H17"/></svg>Kỷ lục <strong>0</strong></div>
+<div class="pill" id="score" hidden></div><nav><div class="pill" id="chase" hidden><svg viewBox="0 0 24 24" style="fill:#ffda32"><path d="M3 5L12 2 21 5V12Q20 18 12 22Q4 18 3 12Z"/></svg><span>Bảo vệ</span><b id="gap">12 m</b></div><button id="shop" aria-label="Shop skin"><svg viewBox="0 0 24 24"><path d="M4 8H20L22 21H2ZM8 10V6a4 4 0 0 1 8 0v4"/><path d="M12 12v6m-3-3h6"/></svg>Shop</button><button class="square" id="help" aria-label="Cách chơi"><svg viewBox="0 0 24 24"><path d="M6 8C6 0 19 1 17 9C16 12 12 11 12 15M12 20V19"/></svg></button><button id="share" aria-label="Chia sẻ"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 11L15 6M8 13L15 18"/></svg><span>Chia sẻ</span></button><button id="pause" class="square" hidden aria-label="Tạm dừng">❚❚</button></nav></header>
+<div id="logo">SKY<b>ZIP</b></div>
+<footer><button class="play" id="start"><svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M5 3L21 12L5 21Z"/></svg>CHƠI NGAY</button><div class="tips" id="keys"><span><kbd>←</kbd> <kbd>→</kbd> Đổi làn</span><span><kbd>↑</kbd> Nhảy</span><span><kbd>↓</kbd> Lăn</span></div><div class="tips" id="touch">Vuốt ← → đổi làn · ↑ nhảy · ↓ lăn</div></footer>
+</main><dialog></dialog><script src="game.js?v=6"></script></html>
